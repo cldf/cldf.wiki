@@ -62,8 +62,30 @@ ID | Name | Language_ID
 
 - `FormTable`: UniMorph's "forms"
 
-ID | Value | Language_ID | Parameter_ID | Code_ID
---- | --- | --- | --- | ---
-1 | hablé | spa | p | p-1
-1 | hablé | spa | n | n-sg
+ID | Value | Language_ID | Parameter_ID | Code_ID | Unid_ID
+--- | --- | --- | --- | --- | ---
+1 | hablé | spa | p | p-1 | 1
+2 | hablé | spa | n | n-sg | 1
 
+Feature "bundles" in UniMorph terminology could then easily be extracted, e.g. from the SQLite version of a dataset as
+```sql
+select
+    u.cldf_name,
+    f.cldf_name, 
+    ...
+    max(case when f.cldf_parameterReference = 'p' then c.name end),
+    max(case when f.cldf_parameterReference = 'n' then c.name end),
+    ...
+from
+    formtable as f,
+    unittable as u,
+    parametertable as p,
+    codetable as c
+where
+    f.cldf_unitReference = u.cldf_id and
+    f.cldf_parameterReference = p.cldf_id and
+    f.cldf_codeReference = c.cldf_id
+group by
+    u.cldf_name,
+    f.cldf_name
+```
