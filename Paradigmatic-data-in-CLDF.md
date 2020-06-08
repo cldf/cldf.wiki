@@ -42,17 +42,17 @@ p | person
 n | number
 ... | ...
 
-- `CodeTable`: UniMorph's "features"
+- [`CodeTable`](https://github.com/cldf/cldf/tree/master/components/codes): UniMorph's "features"
 
-ID | Name
---- | ---
-... | ...
-p-1 | 1
-p-2 | 2
-p-3 | 3
-n-sg | SG
-n-pl | PL
-... | ...
+ID | Name | Parameter_ID
+--- | --- | ---
+... | ... | ...
+p-1 | 1 | p
+p-2 | 2 | p
+p-3 | 3 | p
+n-sg | SG | n
+n-pl | PL | n
+... | ... | ...
 
 - `UnitTable`: UniMorph's "lemma"s
 
