@@ -95,7 +95,9 @@ group by
 The obvious drawback of the proposed data model is the amount of redundancy introduced. Duplicating the core information about a form for each of the 23 dimensions of meaning in the UniMorph schema is less than ideal.
 An "implicit many-to-many relation" via list-valued `parameterReference` does not work here, since we also have to reference corresponding codes (and turning each code of feature into a parameter or dimensions feels wrong). 
 
-As an alternative, one could introduce an additional association table between forms and parameters with rows `Form_ID`, `Parameter_ID`, `Code_ID`. Of course, this would feel a bit weird - having an empty `Parameter_ID` in `FormTable` and instead looking up parameter values in the association table. But possibly this confusion could be alleviated somewhat if this association table was a "proper" CLDF component, e.g. `FormValue` or even more semantically narrow `ParadigmCell`?
+As an alternative, one could introduce an additional association table between forms and parameters with rows `Form_ID`, `Parameter_ID`, `Code_ID`. Of course, this would feel a bit weird - having an empty `Parameter_ID` in `FormTable` and instead looking up parameter values in the association table. But possibly this confusion could be alleviated somewhat if this association table was a "proper" CLDF component, e.g. `FormValue` or even more semantically narrow `ParadigmCell`. The advantage of the latter proposal being simpler implementation of processing applications (only "paradigm-processors" would have to know about this compoent).
+
+The introduction of a `Unit` component also calls into question the decision to relate forms to lexical meanings and not "words" (i.e. units). But arguably, this can be justified because it models the common practice of selecting a particular word form (or stem, or root) for lexical comparisons.
 
 
 ## Reference catalogs
