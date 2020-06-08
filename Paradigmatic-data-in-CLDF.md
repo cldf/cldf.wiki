@@ -1,3 +1,69 @@
-# Modeling paradigmatic data in CLDF
+## Overview
 
+Paradigms are a common "data structure" used to collect, organize and analyze linguistic data. Thus, it seems desirable to specify paradigmatic in CLDF well enough to allow for interoperability.
+In the simplest case, a paradigm is
+
+> [... simply a list of all the possible grammatical forms of a word](https://people.umass.edu/sharris/in/gram/GrammarBook/GramPersPronouns.html)
+
+In the following we explore examples of data and re-use cases to figure out a suitable representation of such data in CLDF.
+
+
+## Examples
+
+- Morphology (unimorph)
+- pronouns
+
+
+## Analysis
+
+- computing syncretisms
+
+
+## Data model
+
+Following the "list of grammatical forms of a word" idea, paradigms could be modeled as follows:
+
+- "words" (or "stems?") - considered as "units" of language could go into a `UnitTable` component:
+
+ID | Name | Language_ID
+--- | --- | ---
+1 | hablar | spa
+
+- "forms" are rows in a `FormTable`, which is expanded with a `unitReference` column, linking to the "word". The `parameterReference` of these forms links to grammatical concepts instead of lexical concepts.
+
+With this data model, the [UniMorph schema](https://unimorph.github.io/schema/) would be represented as follows:
+
+- `ParameterTable`: UniMorph's 23 "dimensions"
+
+ID | Name
+--- | ---
+... | ...
+p | person
+n | number
+... | ...
+
+- `CodeTable`: UniMorph's "features"
+
+ID | Name
+--- | ---
+... | ...
+p-1 | 1
+p-2 | 2
+p-3 | 3
+n-sg | SG
+n-pl | PL
+... | ...
+
+- `UnitTable`: UniMorph's "lemma"s
+
+ID | Name | Language_ID
+--- | --- | ---
+1 | hablar | spa
+
+- `FormTable`: UniMorph's "forms"
+
+ID | Value | Language_ID | Parameter_ID | Code_ID
+--- | --- | --- | --- | ---
+1 | hablé | spa | p | p-1
+1 | hablé | spa | n | n-sg
 
