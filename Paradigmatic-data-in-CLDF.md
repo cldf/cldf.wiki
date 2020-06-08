@@ -89,3 +89,17 @@ group by
     u.cldf_name,
     f.cldf_name
 ```
+
+## Discussion
+
+The obvious drawback of the proposed data model is the amount of redundancy introduced. Duplicating the core information about a form for each of the 23 dimensions of meaning in the UniMorph schema is less than ideal.
+An "implicit many-to-many relation" via list-valued `parameterReference` does not work here, since we also have to reference corresponding codes (and turning each code of feature into a parameter or dimensions feels wrong). 
+
+As an alternative, one could introduce an additional association table between forms and parameters with rows `Form_ID`, `Parameter_ID`, `Code_ID`. Of course, this would feel a bit weird - having an empty `Parameter_ID` in `FormTable` and instead looking up parameter values in the association table. But possibly this confusion could be alleviated somewhat if this association table was a "proper" CLDF component, e.g. `FormValue` or even more semantically narrow `ParadigmCell`?
+
+
+## Reference catalogs
+
+In the data model above, only the "list of forms" aspect is somewhat explicit - by tying forms to units. The fact that units are to be interpreted as "words" must be conveyed "out-of-band", e.g. in a table description. There's also no explicit indication of the parameters as "grammatical concepts". The latter could be supplied by explicit Grammaticon references - e.g. "person" would reference [Grammaticon's "person" concept](https://grammaticon.clld.org/concepts/105), defined as
+
+> Person is a dimension of grammatical meaning which has three values [...]
