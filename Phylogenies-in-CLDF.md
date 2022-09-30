@@ -66,4 +66,4 @@
 
 ### Rooting
 
-Do we need to have a CLDF property for this? I.e. is this essential for re-use? And if so, are all possible values known (just "rooted", "unrooted", "NA")?
+Do we need to have a CLDF property for this? I.e. is this essential for re-use? And if so, are all possible values known (just "rooted", "unrooted" (or ["free"](https://en.wikipedia.org/wiki/Tree_(graph_theory)#Rooted_tree)), "NA")?
