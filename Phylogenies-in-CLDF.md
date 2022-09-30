@@ -59,5 +59,5 @@
 
 ### Identifying nexus and newick files
 
-- newick: mimetype "text/plain" or "text/x-newick"?
+- newick: mimetype `text/x-nh`, see https://en.wikipedia.org/wiki/Newick_format
 - nexus: mimetype "text/plain" or "text/x-nexus"? See also https://en.wikipedia.org/wiki/Nexus_file
