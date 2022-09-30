@@ -53,3 +53,11 @@
 
 - `phlorest`
 - `lingtreemaps`
+
+
+## Issues
+
+### Identifying nexus and newick files
+
+- newick: mimetype "text/plain" or "text/x-newick"?
+- nexus: mimetype "text/plain" or "text/x-nexus"? See also https://en.wikipedia.org/wiki/Nexus_file
