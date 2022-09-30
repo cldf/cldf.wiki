@@ -60,4 +60,4 @@
 ### Identifying nexus and newick files
 
 - newick: mimetype `text/x-nh`, see https://en.wikipedia.org/wiki/Newick_format
-- nexus: mimetype "application/octet-stream"? or "text/x-nexus"? See also https://en.wikipedia.org/wiki/Nexus_file .`Maybe we just have to sniff for a leading `#NEXUS`?
+- nexus: mimetype "application/octet-stream"? or "text/x-nexus"? See also https://en.wikipedia.org/wiki/Nexus_file . Maybe we just have to sniff for a leading `#NEXUS`?
