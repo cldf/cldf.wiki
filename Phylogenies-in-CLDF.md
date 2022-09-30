@@ -32,12 +32,8 @@
                 "dc:description": "Specifies the method that was used to create the tree"
             },
             {
-                "name": "newick",
-                "dc:format": "text/plain+newick",
-                "dc:description": "Newick representation of the tree, labeled with identifiers as described in the LanguageTable"
-            },
-            {
-                "name": "Tree_File",
+                "name": "Tree_File",                
+                "dc:description": "References a file containing a Newick representation of the tree, labeled with identifiers as described in the LanguageTable (the [Media_Type](https://cldf.clld.org/v1.0/terms.html#mediaType) column of this table should provide enough information to chose the appropriate tool to read the newick)"
                 "propertyUrl": "http://cf.clld.org/v1/terms.rdf#mediaReference",
             },
             {
@@ -49,7 +45,7 @@
       }
     }
   ```
-- A couple of CLDF properties as used in this component
+- A CLDF property as used in this component, `treeType`, ``
 - A new module `Phylogeny`? Might make sense, considering the amount of datasets already collected in Phlorest.
 
 
