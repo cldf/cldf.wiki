@@ -11,11 +11,16 @@
         "columns": [
             {
                 "name": "ID",
-                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#id",
+                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#id"
             },
             {
                 "name": "Name",
-                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#name",
+                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#name"
+            },
+            {
+                "name": "Description",
+                "dc:description": "Describe the method that was used to create the tree, etc.".
+                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#description"
             },
             {
                 "name": "rooted",
@@ -23,13 +28,10 @@
                 "dc:description": "Whether the tree is rooted (true) or unrooted (false) (or no info is available (null))"
             },
             {
-                "name": "type",
+                "name": "Tree_Type",
                 "datatype": {"base": "string", "format": "summary|sample"},
+                "propertyUrl": "http://cf.clld.org/v1/terms.rdf#treeType",
                 "dc:description": "Whether the tree is a summary (or consensus) tree, i.e. can be analysed in isolation, or whether it is a sample, resulting from a method that creates multiple trees"
-            },
-            {
-                "name": "method",
-                "dc:description": "Specifies the method that was used to create the tree"
             },
             {
                 "name": "Tree_File",                
@@ -61,3 +63,7 @@
 
 - newick: mimetype `text/x-nh`, see https://en.wikipedia.org/wiki/Newick_format
 - nexus: mimetype "application/octet-stream"? or "text/x-nexus"? See also https://en.wikipedia.org/wiki/Nexus_file . Maybe we just have to sniff for a leading `#NEXUS`? Maybe appropriate "sniffing" functionality must be implemented in [pycldf](https://pycldf.readthedocs.io/en/latest/media.html)
+
+### Rooting
+
+Do we need to have a CLDF property for this? I.e. is this essential for re-use? And if so, are all possible values known (just "rooted", "unrooted", "NA")?
