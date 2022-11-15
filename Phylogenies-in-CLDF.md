@@ -47,14 +47,16 @@
       }
     }
   ```
-- A CLDF property as used in this component, `treeType`, ``
-- A new module `Phylogeny`? Might make sense, considering the amount of datasets already collected in Phlorest.
+- A CLDF property as used in this component, `treeType`, `treeRooted`, `treeBranchLengthUnit`.
+- A new module `Trees`? Might make sense, considering the amount of datasets already collected in Phlorest.
+  - must have `LanguageTable` and `TreeTable`.
 
 
 ## Use cases
 
 - `phlorest`
 - `lingtreemaps`
+- `multitree` legacy
 
 
 ## Issues
