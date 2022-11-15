@@ -57,6 +57,7 @@
 - `phlorest`
 - `lingtreemaps`
 - `multitree` legacy
+- Glottolog's family trees
 
 
 ## Issues
