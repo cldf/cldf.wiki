@@ -54,6 +54,8 @@
   - `mediaCompression` with values `zip` and `gzip` (other?) to be taken into account when reading Download_URL.
 - A new module `Trees`? Might make sense, considering the amount of datasets already collected in Phlorest.
   - must have `LanguageTable` and `TreeTable`.
+- Normative description how the newick representation of a tree must be related to the items in LanguageTable: Each named node in the newick
+  representation MUST be interpreted as foreign key into LanguageTable.
 
 
 ## Use cases
