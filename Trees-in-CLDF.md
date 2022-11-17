@@ -57,6 +57,7 @@
 - Normative description how to retrieve the newick representation of a tree:
   - retrieve file content following https://github.com/cldf/cldf/blob/master/components/media/README.md#urls
   - determine file type (newick or Nexus)
+  - pick matching tree in the file, based on 1-based index in case of newick files (in this case, `name` column in tree table must be an integer), based on tree name in case of nexus files.
 - Normative description how the newick representation of a tree must be related to the items in LanguageTable: Each named node in the newick
   representation MUST be interpreted as foreign key into LanguageTable.
 
