@@ -47,7 +47,11 @@
       }
     }
   ```
-- A CLDF property as used in this component, `treeType`, `treeRooted`, [`treeBranchLengthUnit`](https://github.com/phlorest/phlorest/blob/d94528df53a895bc7918f7c5f7ac467fabc5053e/src/phlorest/metadata.py#L9-L16).
+- New CLDF properties
+  - `treeType`, 
+  - `treeRooted`, 
+  - [`treeBranchLengthUnit`](https://github.com/phlorest/phlorest/blob/d94528df53a895bc7918f7c5f7ac467fabc5053e/src/phlorest/metadata.py#L9-L16),
+  - `mediaCompression` with values `zip` and `gzip` (other?) to be taken into account when reading Download_URL.
 - A new module `Trees`? Might make sense, considering the amount of datasets already collected in Phlorest.
   - must have `LanguageTable` and `TreeTable`.
 
